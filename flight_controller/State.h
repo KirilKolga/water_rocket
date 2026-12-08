@@ -3,7 +3,7 @@
 class State
 {
 private:
-  unsigned long passed_time_;
+  unsigned long start_time_;
   bool is_active_ = false;
 
   BMP280& bmp;
@@ -19,19 +19,29 @@ public:
 
   bool begin()
   {
-    is_active_ = (bmp.begin() && adxl.begin() && sd.begin());
+    if (bmp.begin() && adxl.begin() && sd.begin())
+    {
+      is_active_ = true;
+      start_time_ = millis();
+    }
 
     return is_active_;
   }
 
   void update()
   {
+    if (!is_active_) return;
+
     pressure_ = bmp.pressure();
     altitude_ = bmp.altitude();
     acceleration_ = adxl.acceleration();
   }
 
   float acceleration() { return acceleration_; }
+  float altitude() { return altitude_; }
+
+  String SDcontents() { return sd.contents(); }
+  bool SDwipe() { return sd.wipe(); }
 
   
 };

@@ -7,22 +7,28 @@ from math import pi
 
 @dataclass
 class Rocket:
-    tank_inner_radius: float # m
+    tank_wall_thickness: float # m
     tank_outer_radius: float # m
     tank_height: float # m
     nozzle_radius: float # m
     initial_tank_pressure: float # Pa
     initial_water_ratio: float
-    dry_mass: float = 1.5
+    payload_mass: float = 1.5
     drag_coefficient: float = 0.2
+    composite_density: float = 1300 #kg/m^3
 
     def __post_init__(self):
+        self.tank_inner_radius = self.tank_outer_radius - self.tank_wall_thickness
+
         self.tank_volume = pi * (self.tank_inner_radius)**2 * ((self.tank_height - 2*self.tank_outer_radius) + (4/3) * self.tank_inner_radius)
         self.initial_water_volume = self.tank_volume * self.initial_water_ratio 
         self.initial_air_volume = self.tank_volume * (1 - self.initial_water_ratio)
         self.nozzle_area = pi * (self.nozzle_radius)**2
         self.tank_cross_section_area = pi * (self.tank_outer_radius)**2
-        self.dry_mass = self.dry_mass
+
+        self.composite_volume = (pi * ((self.tank_outer_radius**2-self.tank_inner_radius**2)*(self.tank_height - 2*self.tank_outer_radius) 
+                                       + (4.0/3.0)*(self.tank_outer_radius**3-self.tank_inner_radius**3)))
+        self.dry_mass = self.payload_mass + self.composite_volume*self.composite_density
 
 # Environment dataclass is used to set up the environment in which the simulation is performed.
 

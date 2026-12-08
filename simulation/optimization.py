@@ -1,9 +1,10 @@
 from static_parameters import *
 from simulation import *
 from graphs import *
+from dataclasses import replace
 
 
-class singleVariableOptimization:
+class singleParameterOptimization:
     def __init__(self, rocket: Rocket, environment: Environment, parameter: str, span: list):
         self.rocket = rocket
         self.environment = environment
@@ -18,10 +19,9 @@ class singleVariableOptimization:
         parameter_values = []
 
         for value in np.linspace(self.first, self.last, number_of_points):
-            setattr(self.rocket, self.parameter_string, value)
-            self.rocket.__post_init__()
+            candidate = replace(self.rocket, **{self.parameter_string: value})
 
-            simulation = Simulation(self.rocket, self.environment)
+            simulation = Simulation(candidate, self.environment)
             simulation_result = simulation.run(["height"])
 
             maximum_heights.append(simulation_result.height.max())
