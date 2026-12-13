@@ -22,7 +22,7 @@ unsigned long last_update_us = 0;
 
 BMP280 bmp;
 ADXL345 adxl;
-SDcard sd(10)
+SDcard sd(10);
 DataLogger logger;
 
 State rocket1(bmp, adxl, sd, logger);
