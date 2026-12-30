@@ -33,10 +33,10 @@ def Main():
     
     result = sim.run(["height", "thrust"])
 
-    #thrust_graph = TimeGraph("thrust", result)
-    height_graph = TimeGraph("height", result)
+    thrust_graph = TimeGraph("thrust", result)
+    #height_graph = TimeGraph("height", result)
 
-    height_graph.show()
+    thrust_graph.show()
     
     print(rocket1.dry_mass)
     
